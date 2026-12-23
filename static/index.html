@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Support — Resolution Agent</title>
+<style>
+:root{
+  --ink:#10201d; --muted:#5b6b67; --bg:#eef2f0; --card:#ffffff;
+  --teal:#0f766e; --teal-dark:#0b5a54; --teal-soft:#e0f2ef;
+  --amber:#d97706; --amber-soft:#fdf0dc; --red:#b42318; --red-soft:#fdecea;
+  --line:#dde6e2; --radius:16px;
+  --shadow:0 10px 30px rgba(16,32,29,.08),0 2px 6px rgba(16,32,29,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;background:
+  radial-gradient(900px 420px at 85% -10%,#cfe8e2 0,transparent 60%),
+  radial-gradient(700px 380px at -10% 110%,#f3e3c3 0,transparent 55%),var(--bg);
+  color:var(--ink);min-height:100vh}
+header{max-width:1280px;margin:0 auto;padding:26px 22px 6px;display:flex;
+  align-items:center;gap:16px;flex-wrap:wrap}
+.logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,var(--teal),var(--teal-dark));
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;box-shadow:var(--shadow)}
+header h1{font-size:21px;letter-spacing:-.02em}
+header p{color:var(--muted);font-size:13px;margin-top:2px}
+.badge{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--card);
+  border:1px solid var(--line);color:var(--muted)}
+.pill b{color:var(--teal-dark)}
+main{max-width:1280px;margin:0 auto;padding:16px 22px 34px;display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.panel-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;
+  align-items:center;gap:10px}
+.panel-head h2{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #dcf5e5}
+#chat{padding:18px;overflow-y:auto;height:470px;display:flex;flex-direction:column;gap:14px;
+  background:linear-gradient(180deg,#fbfdfc,#f4f8f6)}
+.msg{max-width:82%;padding:12px 15px;border-radius:16px;font-size:14.5px;line-height:1.55;
+  animation:rise .25s ease both;white-space:pre-wrap;word-wrap:break-word}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.user{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:5px}
+.msg.agent{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg .meta{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark)}
+.chip.warn{background:var(--amber-soft);color:var(--amber)}
+.typing{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;background:#fff;
+  border:1px solid var(--line);border-radius:16px;border-bottom-left-radius:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.suggestions{padding:12px 16px 4px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.suggestions button{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:#f7faf9;color:var(--ink);transition:.15s}
+.suggestions button:hover{border-color:var(--teal);color:var(--teal-dark);transform:translateY(-1px)}
+.composer{display:flex;gap:10px;padding:14px 16px 16px}
+.composer input{flex:1;font:inherit;font-size:14.5px;padding:13px 15px;border-radius:12px;
+  border:1.5px solid var(--line);outline:none;transition:.15s;background:#fbfdfc}
+.composer input:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.composer button{font:inherit;font-weight:700;padding:0 22px;border:0;border-radius:12px;cursor:pointer;
+  background:linear-gradient(145deg,var(--teal),var(--teal-dark));color:#fff;transition:.15s}
+.composer button:hover{filter:brightness(1.08)} .composer button:active{transform:scale(.97)}
+.side{display:flex;flex-direction:column;gap:18px;min-width:0}
+#trace{padding:16px 18px;font-size:13px}
+.empty{color:var(--muted);font-size:13.5px;line-height:1.6}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+.node{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:8px;background:var(--teal-soft);color:var(--teal-dark)}
+.node.esc{background:var(--amber-soft);color:var(--amber)}
+.arrow{color:#b7c6c1;font-size:12px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px}
+.kv span{color:var(--muted)} .kv b{font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:#e6eeeb;overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#2dd4bf);
+  transition:width .5s ease}
+#queue{padding:14px 16px;display:flex;flex-direction:column;gap:11px;max-height:340px;overflow-y:auto}
+.ticket{border:1px solid var(--line);border-radius:13px;padding:13px 14px;animation:rise .25s ease both}
+.ticket.open{border-left:4px solid var(--amber)} .ticket.resolved{opacity:.62;border-left:4px solid var(--teal)}
+.ticket .top{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.ticket .id{font-weight:800;color:var(--ink)}
+.tag{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+.tag.refund{background:var(--red-soft);color:var(--red)} .tag.escalation{background:var(--amber-soft);color:var(--amber)}
+.tag.done{background:var(--teal-soft);color:var(--teal-dark)}
+.ticket p{font-size:13.5px;margin:8px 0 4px;line-height:1.5}
+.ticket small{color:var(--muted)}
+.actions{display:flex;gap:8px;margin-top:11px}
+.actions button{font:inherit;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;transition:.15s}
+.approve{background:var(--teal);color:#fff;border:0}.approve:hover{background:var(--teal-dark)}
+.reject,.resolve{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.reject:hover{border-color:var(--red);color:var(--red)} .resolve:hover{border-color:var(--teal);color:var(--teal-dark)}
+.settings{padding:16px 18px;display:flex;flex-direction:column;gap:11px}
+.settings .row{display:flex;gap:8px;flex-wrap:wrap}
+.settings input{flex:1;min-width:170px;font:inherit;font-size:13.5px;padding:11px 13px;
+  border-radius:11px;border:1.5px solid var(--line);outline:none;background:#fbfdfc;transition:.15s}
+.settings input:focus{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.settings button{font:inherit;font-size:12.5px;font-weight:700;padding:10px 15px;
+  border-radius:10px;cursor:pointer;transition:.15s}
+.btn-save{background:linear-gradient(145deg,var(--teal),var(--teal-dark));color:#fff;border:0}
+.btn-save:hover{filter:brightness(1.08)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-dark)}
+.btn-clear:hover{border-color:var(--red);color:var(--red)}
+.settings .state{font-size:13px;color:var(--muted);line-height:1.55}
+.settings .state b{color:var(--teal-dark)}
+.settings .note{font-size:12px;line-height:1.6;color:var(--amber);
+  background:var(--amber-soft);border-radius:10px;padding:10px 12px}
+.settings .result{font-size:13px;line-height:1.55;display:none}
+.settings .result.ok{display:block;color:var(--teal-dark)}
+.settings .result.fail{display:block;color:var(--red)}
+footer{max-width:1280px;margin:0 auto;padding:0 22px 26px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">N</div>
+  <div>
+    <h1>Northwind Support — Resolution Agent</h1>
+    <p>Cited answers · tool use · human handoff · full trace on every conversation</p>
+  </div>
+  <div class="badge">
+    <span class="pill">Mode <b id="mode">Local</b></span>
+    <span class="pill">Database <b id="database">memory</b></span>
+    <span class="pill">Knowledge base <b id="kb">—</b></span>
+    <span class="pill">Cost / answer <b id="cost">$0.00</b></span>
+  </div>
+</header>
+
+<main>
+  <section class="panel">
+    <div class="panel-head"><span class="dot"></span><h2>Customer chat</h2></div>
+    <div id="chat">
+      <div class="msg agent">Hi, I'm the Northwind support agent. Ask me about shipping, returns, refunds, warranty — or give me an order number like ORD-1001 and I'll look it up.</div>
+    </div>
+    <div class="suggestions" id="suggestions"></div>
+    <form class="composer" id="composer">
+      <input id="input" placeholder="Type your question…" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <div class="side">
+    <section class="panel">
+      <div class="panel-head"><h2>Agent trace</h2></div>
+      <div id="trace"><p class="empty">Send a message and the agent's workflow — classify → retrieve → tools → draft → confidence gate — will appear here with citations, confidence and latency.</p></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Human escalation queue</h2></div>
+      <div id="queue"><p class="empty">No tickets yet. Refunds, angry customers and low-confidence questions land here for a human — money is never auto-approved.</p></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Settings — your Gemini API key</h2></div>
+      <div class="settings">
+        <p class="state" id="settings-state">Checking current mode…</p>
+        <div class="row">
+          <input id="gemini-key" type="password" placeholder="Paste your Gemini API key"
+                 autocomplete="off" aria-label="Gemini API key">
+          <button class="btn-save" id="btn-save-key" type="button">Save</button>
+        </div>
+        <div class="row">
+          <button class="btn-ghost" id="btn-test-key" type="button">Test key</button>
+          <button class="btn-ghost btn-clear" id="btn-clear-key" type="button">Clear</button>
+        </div>
+        <p class="result" id="settings-result"></p>
+        <p class="note">Your key is kept in server memory only — never saved to
+          disk or a database, never shown back (only ••••last4), and lost when
+          the server restarts. On a public demo anyone could change these
+          settings, so self-host for real use. Never share your key.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>Fictional demo store. Local extractive mode by default; add your own Gemini key in Settings (memory-only) or set GEMINI_API_KEY on the server for Gemini drafting. Every answer cites its help-centre source. State persists only if DATABASE_URL (Postgres/Neon) is set on the server.</footer>
+
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('input');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SAMPLES=["How long does standard delivery take?","Where is my order ORD-1001?",
+ "I want a refund for ORD-1002","My headphones stopped working, is that covered?",
+ "This is the worst service ever, I am furious","Do you sell gift cards for weddings?"];
+const sug=document.getElementById('suggestions');
+SAMPLES.forEach(q=>{const b=document.createElement('button');b.textContent=q;
+  b.onclick=()=>send(q);sug.appendChild(b);});
+
+function addMsg(text,who,meta=''){
+  const d=document.createElement('div');d.className='msg '+who;
+  d.innerHTML=esc(text)+(meta?`<div class="meta">${meta}</div>`:'');
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;
+}
+async function send(text){
+  const q=(text??input.value).trim();if(!q)return;input.value='';
+  addMsg(q,'user');
+  const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';
+  chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:q})});
+    const d=await r.json();t.remove();
+    let meta=d.citations.map(c=>`<span class="chip">📄 ${esc(c)}</span>`).join('');
+    if(d.escalated)meta+=`<span class="chip warn">↗ escalated · ${esc(d.ticket_id||'')}</span>`;
+    addMsg(d.answer,'agent',meta);
+    renderTrace(d.trace);loadQueue();
+  }catch(e){t.remove();addMsg('Something went wrong reaching the agent. Please try again.','agent');}
+}
+document.getElementById('composer').onsubmit=e=>{e.preventDefault();send();};
+
+function renderTrace(tr){
+  const pct=Math.round(tr.confidence*100);
+  document.getElementById('trace').innerHTML=`
+    <div class="flow">${tr.nodes.map(n=>`<span class="node ${n==='escalate'?'esc':''}">${esc(n)}</span>`)
+      .join('<span class="arrow">→</span>')}</div>
+    <div class="kv">
+      <span>Intent</span><b>${esc(tr.intent)}</b>
+      <span>Confidence</span><b>${pct}%</b>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="kv">
+      <span>Citations</span><b>${tr.citations.length?esc(tr.citations.join(', ')):'none'}</b>
+      <span>Tools called</span><b>${tr.tool_calls.length?esc(tr.tool_calls.map(t=>t.tool).join(', ')):'none'}</b>
+      <span>Latency</span><b>${tr.latency_ms} ms</b>
+      <span>Mode</span><b>${tr.mode==='gemini'?'Gemini':(tr.gemini_fallback?'Local (Gemini failed — fell back)':'Local')}</b>
+      <span>Estimated cost</span><b>${tr.estimated_cost_usd===0?'$0.00 (local)':'— (your Gemini key)'}</b>
+      <span>Outcome</span><b>${tr.escalated?'Escalated: '+esc(tr.escalation_reasons.join(', ')):'Resolved by agent'}</b>
+    </div>`;
+}
+async function act(url){await fetch(url,{method:'POST'});loadQueue();}
+async function loadQueue(){
+  const {tickets}=await (await fetch('/api/tickets')).json();
+  const q=document.getElementById('queue');
+  if(!tickets.length)return;
+  q.innerHTML=[...tickets].reverse().map(t=>`
+    <div class="ticket ${t.status}">
+      <div class="top"><span class="id">${t.id}</span>
+        <span class="tag ${t.kind}">${t.kind}</span>
+        ${t.status==='resolved'?'<span class="tag done">resolved</span>':''}
+        <span>${new Date(t.created_at).toLocaleTimeString()}</span></div>
+      <p>“${esc(t.customer_message)}”</p>
+      <small>${esc(t.summary)}${t.refund?` · Refund ${t.refund.order_id||''} ${t.refund.amount?'$'+t.refund.amount:''} — <b>${t.refund.status}</b>`:''}</small>
+      ${t.status==='open'?`<div class="actions">
+        ${t.refund&&t.refund.status==='pending'?`
+          <button class="approve" onclick="act('/api/tickets/${t.id}/refund/approve')">Approve refund</button>
+          <button class="reject" onclick="act('/api/tickets/${t.id}/refund/reject')">Reject</button>`
+        :`<button class="resolve" onclick="act('/api/tickets/${t.id}/resolve')">Mark resolved</button>`}
+      </div>`:''}
+    </div>`).join('');
+}
+function renderSettings(s){
+  document.getElementById('mode').textContent=s.mode==='gemini'?'Gemini':'Local';
+  document.getElementById('database').textContent=s.database;
+  document.getElementById('cost').textContent=s.mode==='gemini'?'your Gemini key':'$0.00';
+  const el=document.getElementById('settings-state');
+  if(s.mode==='gemini'){
+    el.innerHTML='Mode: <b>Gemini</b> · key <b>'+esc(s.key_masked||'')+'</b> ('+
+      (s.key_source==='env'?'from server environment':'saved in this session')+
+      ') · database: <b>'+esc(s.database)+'</b>';
+  }else{
+    el.innerHTML='Mode: <b>Local</b> (extractive, $0) · no Gemini key set · database: <b>'+
+      esc(s.database)+'</b>. Add your own key below to switch to Gemini drafting.';
+  }
+}
+function settingsResult(text,ok){
+  const el=document.getElementById('settings-result');
+  el.textContent=text;el.className='result '+(ok?'ok':'fail');
+}
+async function loadSettings(){
+  try{renderSettings(await (await fetch('/api/settings')).json());}catch(e){}
+}
+document.getElementById('btn-save-key').onclick=async()=>{
+  const input=document.getElementById('gemini-key');
+  const key=input.value.trim();
+  if(!key){settingsResult('Paste a key first, then Save.',false);return;}
+  const r=await fetch('/api/settings/gemini-key',{method:'POST',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({api_key:key})});
+  input.value='';  // never leave the key sitting in the page
+  if(r.ok){renderSettings(await r.json());
+    settingsResult('Saved. Gemini mode is on for this server session.',true);}
+  else settingsResult('Could not save that key. Please try again.',false);
+};
+document.getElementById('btn-clear-key').onclick=async()=>{
+  const r=await fetch('/api/settings/gemini-key',{method:'DELETE'});
+  document.getElementById('gemini-key').value='';
+  if(r.ok){renderSettings(await r.json());
+    settingsResult('Session key cleared.',true);}
+};
+document.getElementById('btn-test-key').onclick=async()=>{
+  settingsResult('Testing key with one tiny Gemini call…',true);
+  try{
+    const d=await (await fetch('/api/settings/test-key',{method:'POST'})).json();
+    renderSettings(d);settingsResult(d.detail,d.ok);
+  }catch(e){settingsResult('Test failed: could not reach the server.',false);}
+};
+fetch('/api/health').then(r=>r.json()).then(h=>{
+  document.getElementById('kb').textContent=h.articles+' articles';
+});
+loadSettings();
+loadQueue();
+</script>
+</body>
+</html>

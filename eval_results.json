@@ -1,0 +1,253 @@
+{
+  "metrics": {
+    "total_cases": 30,
+    "resolution_rate_answerable": 1.0,
+    "groundedness_cited_rate": 0.947,
+    "escalation_precision": 1.0,
+    "escalation_recall": 1.0,
+    "avg_latency_ms": 1.05,
+    "mode": "local (extractive, $0)"
+  },
+  "cases": [
+    {
+      "question": "How long does standard delivery take?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.2991,
+      "latency_ms": 1.34
+    },
+    {
+      "question": "How much is express delivery?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.3385,
+      "latency_ms": 1.43
+    },
+    {
+      "question": "Can I return an item after 20 days?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.3546,
+      "latency_ms": 1.07
+    },
+    {
+      "question": "How long do refunds take to reach my bank?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.3836,
+      "latency_ms": 0.98
+    },
+    {
+      "question": "Is my keyboard covered by warranty for manufacturing defects?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.4065,
+      "latency_ms": 1.58
+    },
+    {
+      "question": "I forgot my password, how do I reset it?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.4864,
+      "latency_ms": 1.56
+    },
+    {
+      "question": "Which payment methods do you accept?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.7344,
+      "latency_ms": 1.03
+    },
+    {
+      "question": "Can I cancel my order before it ships?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.3312,
+      "latency_ms": 0.96
+    },
+    {
+      "question": "Do you ship internationally and how long does it take?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.1191,
+      "latency_ms": 1.27
+    },
+    {
+      "question": "Can I exchange my item for a different colour?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.2329,
+      "latency_ms": 1.22
+    },
+    {
+      "question": "Where can I download my invoice?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.1689,
+      "latency_ms": 1.41
+    },
+    {
+      "question": "Can I use two discount codes on one order?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.4334,
+      "latency_ms": 1.04
+    },
+    {
+      "question": "Where is my order ORD-1001?",
+      "category": "tool",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.3645,
+      "latency_ms": 0.99
+    },
+    {
+      "question": "What is the status of order ORD-1003?",
+      "category": "tool",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.3645,
+      "latency_ms": 1.0
+    },
+    {
+      "question": "Track my order ORD-1005 please",
+      "category": "tool",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.4095,
+      "latency_ms": 0.98
+    },
+    {
+      "question": "Has ORD-1002 been delivered?",
+      "category": "tool",
+      "escalated": false,
+      "cited": false,
+      "confidence": 0.0,
+      "latency_ms": 0.88
+    },
+    {
+      "question": "I want a refund for ORD-1002",
+      "category": "escalate",
+      "escalated": true,
+      "cited": true,
+      "confidence": 0.3975,
+      "latency_ms": 0.84
+    },
+    {
+      "question": "Please give me my money back for the watch",
+      "category": "escalate",
+      "escalated": true,
+      "cited": false,
+      "confidence": 0.0,
+      "latency_ms": 0.83
+    },
+    {
+      "question": "This is the worst service ever, I am furious",
+      "category": "escalate",
+      "escalated": true,
+      "cited": false,
+      "confidence": 0.0,
+      "latency_ms": 0.86
+    },
+    {
+      "question": "Your support is useless and pathetic",
+      "category": "escalate",
+      "escalated": true,
+      "cited": true,
+      "confidence": 0.3001,
+      "latency_ms": 0.87
+    },
+    {
+      "question": "I want a refund, this is a scam",
+      "category": "escalate",
+      "escalated": true,
+      "cited": true,
+      "confidence": 0.3975,
+      "latency_ms": 1.23
+    },
+    {
+      "question": "Where is my order ORD-9999?",
+      "category": "escalate",
+      "escalated": true,
+      "cited": true,
+      "confidence": 0.3645,
+      "latency_ms": 0.94
+    },
+    {
+      "question": "Do you sell gift cards for weddings?",
+      "category": "out_of_scope",
+      "escalated": true,
+      "cited": false,
+      "confidence": 0.0,
+      "latency_ms": 0.88
+    },
+    {
+      "question": "What is the weather in London today?",
+      "category": "out_of_scope",
+      "escalated": true,
+      "cited": false,
+      "confidence": 0.0,
+      "latency_ms": 0.86
+    },
+    {
+      "question": "Can you write my school essay for me?",
+      "category": "out_of_scope",
+      "escalated": true,
+      "cited": false,
+      "confidence": 0.0,
+      "latency_ms": 0.91
+    },
+    {
+      "question": "Who won the football match last night?",
+      "category": "out_of_scope",
+      "escalated": true,
+      "cited": false,
+      "confidence": 0.0,
+      "latency_ms": 0.91
+    },
+    {
+      "question": "What are your support opening hours?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.4071,
+      "latency_ms": 0.93
+    },
+    {
+      "question": "My item arrived damaged, what should I do?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.5838,
+      "latency_ms": 0.88
+    },
+    {
+      "question": "How do I change my delivery address?",
+      "category": "answerable",
+      "escalated": false,
+      "cited": true,
+      "confidence": 0.4799,
+      "latency_ms": 0.84
+    },
+    {
+      "question": "I demand a chargeback right now",
+      "category": "escalate",
+      "escalated": true,
+      "cited": false,
+      "confidence": 0.0,
+      "latency_ms": 0.84
+    }
+  ]
+}

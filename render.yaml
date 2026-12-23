@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: support-resolution-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # Optional: Neon/Postgres connection string. Unset = in-memory.
+      - key: DATABASE_URL
+        sync: false
+      # Optional: server-side Gemini key. Unset = local mode
+      # (users can still add their own key in Settings, memory-only).
+      - key: GEMINI_API_KEY
+        sync: false

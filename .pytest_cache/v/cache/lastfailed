@@ -1,0 +1,3 @@
+{
+  "tests/test_settings_persistence.py::test_key": true
+}
